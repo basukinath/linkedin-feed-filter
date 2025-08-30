@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>LinkedIn Feed Filter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup">
+  <h2>Filter Settings</h2>
+  <label><input type="checkbox" id="enabled"/> Enable filtering</label>
+  <label><input type="checkbox" id="strictMode"/> Only allow technical posts</label>
+  <div class="row">
+    <label for="filterMode">Filter mode:</label>
+    <select id="filterMode">
+      <option value="remove">Remove</option>
+      <option value="blur">Blur</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="blockedKeywords">Blocked keywords (comma separated):</label>
+    <textarea id="blockedKeywords" rows="4" placeholder="motivation, leadership, ..."></textarea>
+  </div>
+  <div class="row">
+    <label for="techKeywords">Technical keywords (comma separated):</label>
+    <textarea id="techKeywords" rows="4" placeholder="java, kubernetes, microservices, ..."></textarea>
+  </div>
+  <button id="saveBtn">Save</button>
+
+  <script src="filters.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Feed Filter",
+  "version": "1.0.0",
+  "description": "Remove non-technical, motivational, or leadership posts from your LinkedIn feed.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/feed/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/feed/*"],
+  "js": ["filters.js", "content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  
+  "options_page": "options.html"
+  ,
+  "commands": {
+    "open-popup": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Open LinkedIn Feed Filter popup"
+    }
+  }
+}
